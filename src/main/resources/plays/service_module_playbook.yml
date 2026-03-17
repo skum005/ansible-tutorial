@@ -1,0 +1,27 @@
+# Service module
+# helps to manage services such as start, stop and restart
+# unlike command module, the service module doesn't allow free-form input
+# which means we need to input the required values in key-value format
+
+# below is the example of a play which will start various services in a particular order
+---
+- name: Service module example
+  hosts: localhost
+  tasks:
+    - name: Start the DB server
+      service:
+        # format 1 - map format
+        name: postgresql
+        # we are instructing ansible to ensure the service is started
+        # which means if the service is already started, then ansible wont do anything
+        # this is called idempotency
+        state: started
+
+    - name: Start httpd service
+      # format 2 - using = operator all params and its values can be mentioned in single line
+      service: name = httpd state = started
+
+    - name: nginx service
+      service:
+        name: nginx
+        state: started

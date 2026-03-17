@@ -1,0 +1,10 @@
+# script module
+# runs a local script on a remote node after transferring it to remote node
+# just pass the location of the script file(along with args if needed)
+
+---
+- name: Script module example
+  hosts: localhost
+  tasks:
+    - name: Script module example 1
+      script: /location/of/the/script.sh -arg1 -arg2

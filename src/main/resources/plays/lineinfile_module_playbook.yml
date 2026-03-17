@@ -1,0 +1,13 @@
+#lineinfile module
+# lineinfile module Searches for a line a file and add it if it doesn't exist
+---
+- name: LineInFile module example
+  hosts: localhost
+  tasks:
+    - name: Add a line
+      # idempotent - if you run this playbook multiple times,
+      # it doesnt add the line multiple times instead only one entry would be there.
+      # Meaning which it ensures the line is present in the file
+      lineinfile:
+        path: /etc/resolv.conf
+        line: nameserver 10.1.250.10

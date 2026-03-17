@@ -1,0 +1,19 @@
+# parameters of command module
+# chdir - to change the directory before executing command
+# create - used to perform a check before the command is run. When it already exists, this step won't run
+# removes - performs delete operations e.g. delete a file
+# executable - changes the shell used to execute command.
+---
+- name: Playbook for executing commands
+  hosts: localhost
+  tasks:
+    - name: Execute date command
+      command: date
+    - name: Display contents of resolv.conf
+      command: cat /etc/resol.conf
+    - name: Change directory before executing a command
+      command: cat resol.conf chdir=/etc
+    - name:  Creates param example
+      command: mkdir /folder creates=/folder #When it already exists, this step won't run
+
+
